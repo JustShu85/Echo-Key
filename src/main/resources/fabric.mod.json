@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "secondusekey",
+  "version": "${version}",
+  "name": "Second Use Key",
+  "description": "Adds a second key (default Z) that works exactly like the Use Item / Place Block button (right click). Rebind it in Controls.",
+  "authors": ["JustShu"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.justshu.seconduse.SecondUseClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
