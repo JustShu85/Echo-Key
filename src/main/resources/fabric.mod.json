@@ -3,17 +3,27 @@
   "id": "secondusekey",
   "version": "${version}",
   "name": "Second Use Key",
-  "description": "Adds a second key (default Z) that works exactly like the Use Item / Place Block button (right click). Rebind it in Controls.",
-  "authors": ["JustShu"],
+  "description": "Adds a second key (default Z) that copies any key bind you choose (default: Use Item / Place Block). Pick the action with the gear button in Mod Menu.",
+  "authors": [
+    "JustShu"
+  ],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
-    "client": ["dev.justshu.seconduse.SecondUseClient"]
+    "client": [
+      "dev.justshu.seconduse.SecondUseClient"
+    ],
+    "modmenu": [
+      "dev.justshu.seconduse.SecondUseModMenu"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.18.0",
     "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }
