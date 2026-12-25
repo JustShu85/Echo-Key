@@ -11,9 +11,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Properties;
 
-/** Tiny config file: which vanilla key bind the second key copies. */
+/** Config file: up to MAX extra keys, each copies one vanilla key bind and can be switched on/off. */
 public final class SecondUseConfig {
-    /** Vanilla key binds the second key can copy (only those that exist are shown). */
+    public static final int MAX = 6;
+
+    /** Vanilla key binds an extra key can copy (only those that exist are shown). */
     public static final List<String> TARGETS = Arrays.asList(
             "key.attack", "key.use", "key.pickItem", "key.drop", "key.swapOffhand",
             "key.jump", "key.sneak", "key.sprint", "key.inventory", "key.togglePerspective",
@@ -23,15 +25,30 @@ public final class SecondUseConfig {
     );
     public static final String DEFAULT_TARGET = "key.use";
 
-    public static String target = DEFAULT_TARGET;
+    public static int count = 1;
+    public static final String[] target = new String[MAX];
+    public static final boolean[] enabled = new boolean[MAX];
+
+    static {
+        reset();
+    }
 
     private SecondUseConfig() {}
+
+    private static void reset() {
+        count = 1;
+        for (int i = 0; i < MAX; i++) {
+            target[i] = DEFAULT_TARGET;
+            enabled[i] = true;
+        }
+    }
 
     private static Path file() {
         return FabricLoader.getInstance().getConfigDir().resolve("secondusekey.properties");
     }
 
     public static void load() {
+        reset();
         Path f = file();
         if (!Files.exists(f)) {
             return;
@@ -39,20 +56,39 @@ public final class SecondUseConfig {
         try (Reader r = Files.newBufferedReader(f)) {
             Properties p = new Properties();
             p.load(r);
-            String t = p.getProperty("target", DEFAULT_TARGET);
-            target = TARGETS.contains(t) ? t : DEFAULT_TARGET;
+            // old single-key config (v1.1): "target"
+            String old = p.getProperty("target");
+            if (old != null && TARGETS.contains(old)) {
+                target[0] = old;
+            }
+            count = clamp(Integer.parseInt(p.getProperty("count", "1")), 1, MAX);
+            for (int i = 0; i < MAX; i++) {
+                String t = p.getProperty("target." + i);
+                if (t != null && TARGETS.contains(t)) {
+                    target[i] = t;
+                }
+                enabled[i] = !"false".equals(p.getProperty("enabled." + i));
+            }
         } catch (IOException | RuntimeException ignored) {
-            target = DEFAULT_TARGET;
+            reset();
         }
     }
 
     public static void save() {
         try (Writer w = Files.newBufferedWriter(file())) {
             Properties p = new Properties();
-            p.setProperty("target", target);
-            p.store(w, "Second Use Key - which key bind the 2nd key copies");
+            p.setProperty("count", Integer.toString(count));
+            for (int i = 0; i < MAX; i++) {
+                p.setProperty("target." + i, target[i]);
+                p.setProperty("enabled." + i, Boolean.toString(enabled[i]));
+            }
+            p.store(w, "Echo Keys - each extra key copies one key bind");
         } catch (IOException ignored) {
-            // config is best-effort
+            // best effort
         }
+    }
+
+    private static int clamp(int v, int lo, int hi) {
+        return Math.max(lo, Math.min(hi, v));
     }
 }

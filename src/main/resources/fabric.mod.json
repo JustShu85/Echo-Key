@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "secondusekey",
   "version": "${version}",
-  "name": "Second Use Key",
-  "description": "Adds a second key (default Z) that copies any key bind you choose (default: Use Item / Place Block). Pick the action with the gear button in Mod Menu.",
+  "name": "Echo Keys",
+  "description": "Extra keys that echo any control you choose. Add several, pick an action for each, switch them on or off. Set up with the gear button in Mod Menu.",
   "authors": [
     "JustShu"
   ],
@@ -25,5 +25,6 @@
   },
   "suggests": {
     "modmenu": "*"
-  }
+  },
+  "icon": "assets/secondusekey/icon.png"
 }
